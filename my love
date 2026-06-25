@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NADA ♥ YOSSEF ✨</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            color: #4a0e17;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        /* شاشة قفل الباسورد */
+        #lock-screen {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            max-width: 400px;
+            width: 100%;
+            border: 2px solid #ff4d6d;
+            z-index: 100;
+        }
+        .couple-names {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ff4d6d;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 85%;
+            padding: 14px;
+            margin: 20px 0;
+            border: 2px solid #ffb3c1;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: #ff4d6d; box-shadow: 0 0 10px rgba(255,77,109,0.2); }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        button:hover { background: #ff758f; }
+        .error { color: #ff4d6d; font-size: 0.95rem; display: none; margin-top: -10px; margin-bottom: 15px; font-weight: bold; }
+
+        /* الكارت الرئيسي (مخفي في الأول) */
+        #main-content {
+            display: none;
+            z-index: 10;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            max-width: 480px;
+            width: 100%;
+            border: 2px solid #ffb3c1;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .main-heart { color: #ff4d6d; font-size: 60px; margin-bottom: 10px; display: inline-block; animation: beat 0.8s infinite alternate; }
+        @keyframes beat { to { transform: scale(1.25); } }
+        h1 { color: #ff4d6d; font-size: 2.2rem; margin-top: 10px; margin-bottom: 20px; }
+        p { font-size: 1.25rem; line-height: 2; margin-bottom: 25px; white-space: pre-line; }
+        .signature { font-size: 1.1rem; color: #ff758f; font-style: italic; margin-top: 20px; font-weight: bold; }
+        
+        .heart-fall { position: absolute; top: -10%; font-size: 20px; color: #ff758f; opacity: 0.7; z-index: 1; animation: fall linear infinite; display: none; }
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة طلب كلمة السر -->
+    <div id="lock-screen">
+        <div class="couple-names">NADA ♥ YOSSEF</div>
+        <p style="font-size: 1.1rem; color: #555; margin: 0;">الموقع ده مقفول لـ حُبيبتي وبس 😉</p>
+        <p style="font-size: 0.95rem; color: #777; margin-top: 5px;">اكتبي كلمة السر عشان تشوفي المفاجأة</p>
+        <input type="text" id="passwordInput" placeholder="اكتبي كلمة السر هنا...">
+        <div class="error" id="errorMsg">كلمة السر غلط يا ندى، ركزي تاني! ❤️</div>
+        <button onclick="checkPassword()">افتحي المفاجأة ✨</button>
+    </div>
+
+    <!-- تأثير القلوب (هتظهر بعد الباسورد) -->
+    <div class="heart-fall" style="left: 10%; animation-duration: 6s; font-size: 24px;">❤️</div>
+    <div class="heart-fall" style="left: 25%; animation-duration: 8s; animation-delay: 2s;">💖</div>
+    <div class="heart-fall" style="left: 40%; animation-duration: 5s; animation-delay: 1s; font-size: 30px;">❤️</div>
+    <div class="heart-fall" style="left: 60%; animation-duration: 7s; animation-delay: 3s;">💕</div>
+    <div class="heart-fall" style="left: 75%; animation-duration: 6s; font-size: 28px;">❤️</div>
+    <div class="heart-fall" style="left: 90%; animation-duration: 9s; animation-delay: 1.5s;">💖</div>
+
+    <!-- المحتوى السري -->
+    <div id="main-content" class="card">
+        <div class="main-heart">❤️</div>
+        <h1>إلى من تملك قلبي ندى ✨</h1>
+        <p>
+            كل يوم بيمر وأنا معاكي بيتأكد لي إني اخترت صح. 
+            أنتِ مش بس حبيبتي، أنتِ السند والضحكة والروح اللي بتنور حياتي كلها.
+            
+            وجودك جنبي بيخلّي لكل حاجة طعم أحلى، وباتمنى نفضل مع بعض دايماً ومفيش أي حاجة في الدنيا تفرقنا.
+        </p>
+        <div class="signature">يوسف اللي بيحبك للأبد 💕</div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var input = document.getElementById("passwordInput").value.trim().toLowerCase();
+            if (input === "love") {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+                
+                var hearts = document.querySelectorAll('.heart-fall');
+                hearts.forEach(function(heart) {
+                    heart.style.display = 'block';
+                });
+            } else {
+                document.getElementById("errorMsg").style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
